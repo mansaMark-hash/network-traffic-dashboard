@@ -1,0 +1,12 @@
+# Local analysis files must not be committed.
+*.csv
+!examples/synthetic.csv
+*.pcap
+*.pcapng
+*.log
+.env
+__pycache__/
+.venv/
+node_modules/
+test-results/
+playwright-report/

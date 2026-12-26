@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PacketScope | Offline Network Traffic Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+<script src="model.js" defer></script>
+<script src="demo.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to dashboard</a>
+<header class="topbar">
+<div class="brand"><span class="mark" aria-hidden="true">▥</span><div><strong>PacketScope</strong><small>NETWORK TRAFFIC LAB</small></div></div>
+<span class="status"><span aria-hidden="true">●</span> Offline analysis</span>
+</header>
+<main id="main">
+<section class="intro">
+<div><p class="eyebrow">01 / OBSERVE &amp; UNDERSTAND</p><h1>Network traffic overview</h1><p>Explore sanitized packet metadata and review unusual traffic patterns in a training environment.</p></div>
+<div class="source-controls"><label class="file-label" for="upload">Load sanitized CSV</label><input id="upload" type="file" accept=".csv,text/csv"><button id="demo" type="button">Reset to demo</button></div>
+</section>
+<div id="error" class="error" role="alert" hidden></div>
+<section class="filter-bar" aria-label="Dataset and filters">
+<div class="dataset"><span>DATASET</span><strong id="dataset">Synthetic lab demo</strong><small id="dataset-count"></small></div>
+<label>Protocol<select id="protocol"><option value="">All protocols</option><option>TCP</option><option>UDP</option><option>ICMP</option><option>OTHER</option></select></label>
+<label>Source alias<select id="source"><option value="">All sources</option></select></label>
+<button id="clear" type="button" class="quiet">Clear filters</button>
+</section>
+<p id="summary" class="sr-only" role="status" aria-live="polite"></p>
+<section class="metrics" aria-label="Summary metrics">
+<article><span>PACKETS</span><strong id="count">0</strong><small>Metadata rows</small></article>
+<article><span>TRAFFIC VOLUME</span><strong id="bytes">0 B</strong><small>Recorded byte total</small></article>
+<article><span>SOURCE ALIASES</span><strong id="sources">0</strong><small id="destinations">0 destination aliases</small></article>
+<article class="metric-alert"><span>REVIEW FLAGS</span><strong id="flags">0</strong><small>Heuristic observations</small></article>
+</section>
+<section class="grid">
+<article class="panel"><div class="panel-heading"><h2>Protocol mix</h2><span>PACKET COUNT</span></div><div id="protocols" class="chart"></div></article>
+<article class="panel"><div class="panel-heading"><h2>Traffic by minute</h2><span>UTC · LATEST 60 NONEMPTY MINUTES</span></div><div id="timeline" class="chart scroll"></div></article>
+</section>
+<section class="panel">
+<div class="panel-heading"><h2>Traffic to review <span id="flag-badge" class="badge">0</span></h2><span>FILTERED DATA</span></div>
+<p class="muted">Thresholds are intentionally small for demonstration. A flag is not proof of intrusion; investigate context before taking action.</p>
+<div id="alerts" class="alerts"></div>
+<details><summary>How are flags calculated?</summary><p>Within a fixed UTC minute, one source alias with ≥20 packets or ≥18,000 bytes is flagged. A source/destination pair with ≥8 distinct transport destination ports is also flagged. These are educational thresholds, not production security baselines.</p></details>
+</section>
+<section class="grid lower">
+<article class="panel"><div class="panel-heading"><h2>Top source aliases</h2><span>TOP 8 BY BYTES</span></div><div id="talkers" class="chart"></div></article>
+<article class="panel note"><div class="panel-heading"><h2>Lab data only</h2><span>PRIVACY FIRST</span></div><p>Only RFC 5737 documentation aliases are accepted. There is no live capture, packet payload inspection, external lookup, upload service, login, or persistence. All data stays in this browser tab.</p><p>Use only metadata you are authorized to handle. Convert actual addresses to consistent fictional aliases before opening a file.</p><a href="README.md">CSV schema &amp; setup</a></article>
+</section>
+<section class="panel">
+<div class="panel-heading"><h2>Packet metadata</h2><span id="row-count"></span></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Timestamp (UTC)</th><th scope="col">Source alias</th><th scope="col">Destination alias</th><th scope="col">Protocol</th><th scope="col">Dst port</th><th scope="col">Bytes</th></tr></thead><tbody id="packets"></tbody></table></div>
+</section>
+<footer>PacketScope · Defensive learning project · Synthetic metadata only by default</footer>
+</main>
+</body>
+</html>
